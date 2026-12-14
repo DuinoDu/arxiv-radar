@@ -221,10 +221,7 @@ function parseAbsCategories(value: string) {
 
 async function fetchArticleMetadataFromAbs(id: string): Promise<ArxivArticle> {
   const normalizedId = normalizeArxivId(id);
-  const html = await fetchText(arxivAbsUrl(normalizedId), {
-    retry: false,
-    timeoutMs: ABS_FETCH_TIMEOUT_MS,
-  });
+  const html = await fetchText(arxivAbsUrl(normalizedId), { timeoutMs: ABS_FETCH_TIMEOUT_MS });
   const $ = cheerio.load(html);
   const title = normalizeText($("h1.title").text().replace(/^Title:\s*/i, ""));
   const authors = $(".authors a")
